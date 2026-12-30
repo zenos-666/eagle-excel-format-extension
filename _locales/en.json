@@ -1,0 +1,26 @@
+{
+  "manifest": {
+    "app": {
+      "name": "Excel Format Extension",
+      "description": "Native offline thumbnail generation and interactive multi-sheet preview for Excel (.xlsx, .xls, .xlsm, .csv, .ods) files inside Eagle without Office."
+    }
+  },
+  "viewer": {
+    "loading": "Parsing spreadsheet...",
+    "missingPath": "No file path parameter received.",
+    "searchPlaceholder": "Search cells in active sheet...",
+    "matchSuffix": "matches",
+    "filterMatched": "Matched rows only",
+    "firstRowHeader": "1st row header",
+    "exportCsv": "Export CSV",
+    "formulaHint": "Click any cell to inspect formula/value and copy",
+    "emptyCell": "(empty cell)",
+    "copied": "Copied",
+    "emptySheet": "This worksheet is empty",
+    "rowsUnit": "rows",
+    "colsUnit": "cols",
+    "truncatedNotice": "Showing first {maxRows} rows × {maxCols} cols for performance (full sheet: {totalRows} × {totalCols}).",
+    "loadErrorPrefix": "Failed to load: ",
+    "loadErrorFallback": "Unable to parse spreadsheet. The file may be corrupted or password-protected."
+  }
+}

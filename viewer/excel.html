@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="DARK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Format Extension</title>
+  <link rel="stylesheet" href="./excel.css" />
+</head>
+<body>
+  <div id="app" class="viewer-shell">
+    <header class="toolbar">
+      <div class="file-meta">
+        <span class="ext-mark" id="extBadge">XLSX</span>
+        <span class="file-title" id="fileTitle">Loading...</span>
+        <span class="meta-sep">·</span>
+        <span class="file-stats" id="sheetStats">0 × 0</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search..." autocomplete="off" />
+          <span class="search-count" id="searchCount"></span>
+        </div>
+        <button type="button" class="toggle-btn" id="filterMatchedBtn" hidden></button>
+        <label class="header-toggle">
+          <input type="checkbox" id="firstRowHeaderCheck" checked />
+          <span id="firstRowHeaderLabel">1st row header</span>
+        </label>
+        <div class="zoom-controls">
+          <button type="button" id="zoomOutBtn">-</button>
+          <span id="zoomLabel">100%</span>
+          <button type="button" id="zoomInBtn">+</button>
+        </div>
+        <button type="button" class="primary-btn" id="exportCsvBtn">Export CSV</button>
+      </div>
+    </header>
+
+    <div class="truncation-banner" id="truncationBanner" hidden></div>
+
+    <div class="formula-bar">
+      <span class="cell-ref" id="activeCellRef">A1</span>
+      <span class="fx-label">fx</span>
+      <div class="formula-value" id="activeCellFormula"></div>
+      <span class="copy-toast" id="copyToast"></span>
+    </div>
+
+    <main class="grid-viewport" id="gridViewport">
+      <div class="empty-state" id="statusMessage"></div>
+      <table class="sheet-table" id="sheetTable" hidden>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </main>
+
+    <footer class="sheet-tabs-bar" id="sheetTabsBar"></footer>
+  </div>
+
+  <script src="./excel.js"></script>
+</body>
+</html>

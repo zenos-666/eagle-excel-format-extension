@@ -1,0 +1,26 @@
+{
+  "manifest": {
+    "app": {
+      "name": "Excel 表格格式扩展器",
+      "description": "为 Eagle 提供原生的 Excel（.xlsx/.xls/.xlsm/.csv/.ods）缩略图渲染与多工作表交互预览，纯本地离线解析，无需安装 Office 或 WPS。"
+    }
+  },
+  "viewer": {
+    "loading": "正在解析表格...",
+    "missingPath": "未接收到文件路径参数 (path)。",
+    "searchPlaceholder": "搜索当前工作表单元格...",
+    "matchSuffix": "处匹配",
+    "filterMatched": "仅看匹配行",
+    "firstRowHeader": "首行为表头",
+    "exportCsv": "导出 CSV",
+    "formulaHint": "点击任意单元格查看完整内容或公式并复制",
+    "emptyCell": "(空单元格)",
+    "copied": "已复制",
+    "emptySheet": "当前工作表为空",
+    "rowsUnit": "行",
+    "colsUnit": "列",
+    "truncatedNotice": "为保证流畅度，当前仅渲染前 {maxRows} 行 × {maxCols} 列（原表共 {totalRows} 行 × {totalCols} 列）。",
+    "loadErrorPrefix": "解析失败：",
+    "loadErrorFallback": "无法解析该表格文件，请检查文件是否已损坏或受密码保护。"
+  }
+}

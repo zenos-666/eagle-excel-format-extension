@@ -1,0 +1,37 @@
+{
+  "id": "8f3c9b14-2e47-4a62-9c81-5d1a6f30e2b9",
+  "version": "1.0.0",
+  "platform": "all",
+  "arch": "all",
+  "name": "{{manifest.app.name}}",
+  "logo": "/logo.png",
+  "fallbackLanguage": "en",
+  "languages": [
+    "en",
+    "zh_CN"
+  ],
+  "keywords": [
+    "excel",
+    "spreadsheet",
+    "表格",
+    "xlsx",
+    "xls",
+    "xlsm",
+    "xlsb",
+    "csv",
+    "ods"
+  ],
+  "devTools": false,
+  "preview": {
+    "xlsx,xls,xlsm,xlsb,csv,ods": {
+      "thumbnail": {
+        "path": "thumbnail/excel.js",
+        "size": 600
+      },
+      "viewer": {
+        "path": "viewer/excel.html",
+        "allowZoom": false
+      }
+    }
+  }
+}
