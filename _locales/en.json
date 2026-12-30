@@ -2,7 +2,7 @@
   "manifest": {
     "app": {
       "name": "Excel Format Extension",
-      "description": "Native offline thumbnail generation and interactive multi-sheet preview for Excel (.xlsx, .xls, .xlsm, .csv, .ods) files inside Eagle without Office."
+      "description": "Native offline thumbnail generation and interactive multi-sheet preview for Excel (.xlsx, .xls, .xlsm, .xlsb, .csv, .ods) files inside Eagle without Office."
     }
   },
   "viewer": {

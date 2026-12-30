@@ -2,7 +2,7 @@
   "manifest": {
     "app": {
       "name": "Excel 表格格式扩展器",
-      "description": "为 Eagle 提供原生的 Excel（.xlsx/.xls/.xlsm/.csv/.ods）缩略图渲染与多工作表交互预览，纯本地离线解析，无需安装 Office 或 WPS。"
+      "description": "为 Eagle 提供原生的 Excel（.xlsx/.xls/.xlsm/.xlsb/.csv/.ods）缩略图渲染与多工作表交互预览，纯本地离线解析，无需安装 Office 或 WPS。"
     }
   },
   "viewer": {

@@ -1,6 +1,6 @@
 # Excel 表格格式扩展器 (Excel Format Extension)
 
-为 Eagle 提供原生的 Excel（.xlsx/.xls/.xlsm/.csv/.ods）缩略图渲染与多工作表交互预览，纯本地离线解析，无需安装 Office 或 WPS。
+为 Eagle 4.0+ 提供原生的 Excel / 表格格式离线缩略图渲染与多工作表交互预览，纯本地离线解析，无需安装 Office 或 WPS，不联网、不上传任何用户文件。
 
 ## 支持格式
 
@@ -8,28 +8,48 @@
 
 ## 核心特性
 
-- **原生离线缩略图**：基于 SheetJS + Canvas 2D 本地渲染，无需安装 Microsoft Office 或 WPS，自动兼容 UTF-8 与 Windows GBK/GB18030 中文 CSV。
-- **多工作表交互预览**：支持工作表切换、单元格关键词高亮与「仅看匹配行」筛选、首行表头开关、公式栏检查、真实字号缩放（不破坏冻结表头）、一键复制单元格及导出 CSV。
-- **完整中英双语 & 六大主题自适应**：严格声明 `fallbackLanguage` 与 `languages`，预览界面随 Eagle 宿主语言和六大官方主题自动切换。
-- **跨平台零原生依赖**：`platform: "all"`、`arch: "all"`，同时兼容 macOS (Apple Silicon / Intel) 与 Windows。
+- **原生离线缩略图**：基于 SheetJS (`xlsx`) + Canvas 2D 本地渲染首张工作表预览图，自动兼容 UTF-8 与 Windows GBK/GB18030 中文 CSV。
+- **多工作表交互预览**：支持工作表切换、单元格关键词高亮与「仅看匹配行」筛选、首行表头开关、按列排序、公式栏检查、真实字号缩放（70%–150%，保留冻结表头）、点击单元格复制以及将当前工作表导出为 CSV。
+- **中英双语 & 六大主题自适应**：完整支持简体中文 (`zh_CN`) 与英文 (`en`)，自动适配 Eagle Light / LightGray / Gray / Dark / Blue / Purple 主题。
+- **跨平台零原生依赖**：`platform: "all"`、`arch: "all"`，兼容 macOS (Apple Silicon / Intel) 与 Windows。
 
-## 本地开发与试装步骤
+## 隐私、权限与限制说明
 
-1. 在插件根目录安装纯生产依赖并自动清理冗余打包产物：
+- **100% 本地离线**：插件不发起任何网络请求，不收集或传输任何 Eagle 素材路径、名称或表格内容。
+- **不修改原始文件**：缩略图生成仅读取目标表格并输出预览图至 Eagle 指定的 `dest` 路径；预览界面仅以只读方式解析表格，点击「导出 CSV」仅在用户主动操作时下载当前工作表副本。
+- **大表性能保护**：交互预览单张工作表最多渲染前 `1000 行 × 60 列`（超出时在顶部横幅明确提示原表总行列数），不影响原始文件数据。
+- **受密码保护或损坏的文件**：预览界面会清晰提示解析失败，不会崩溃或破坏 Eagle 数据。
+
+## 审核与测试步骤 (Reviewer Verification Guide)
+
+本插件**无需账号登录、无需 API Key、无需联网、无需安装 Office/WPS**。
+
+1. 安装打包后的 `.eagleplugin` 文件，确认在 Eagle 4.0+ 插件列表中已启用。
+2. 将任意 `.xlsx` / `.xls` / `.csv` 文件（推荐包含多个工作表、中文内容和公式）拖入 Eagle 资源库。
+3. **验证缩略图**：资源库列表自动渲染出带有文件名、格式角标、网格预览和底部工作表标签的缩略图，且不会篡改原素材注释或文件内容。
+4. **验证交互预览**：双击或按空格键打开表格，依次测试：
+   - 底部切换工作表；
+   - 顶部搜索关键词并点击「仅看匹配行」；
+   - 切换「首行为表头」并点击列头排序；
+   - 点击任意单元格，确认公式栏显示单元格坐标与公式/值并复制到剪贴板；
+   - 点击 `-` / `+` 缩放与「导出 CSV」按钮；
+   - 切换 Eagle 主题与界面语言（中文/英文）确认自适应。
+
+## 本地开发与打包步骤
+
+1. 在插件根目录安装纯生产依赖并清理冗余打包产物（自动校验 `require('xlsx')` 可用）：
    ```bash
    npm run prepare-dist
    ```
-   > 如需升级至 SheetJS 官方最新版（避免 npm 旧版 `0.18.5` 的安全提醒），可将 `package.json` 中的 `xlsx` 替换为官方发行包地址 `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` 后再执行 `npm run prepare-dist`。
 2. 打开 **Eagle 4.0+** 客户端：
-   - 菜单栏点击「插件」→「开发者选项」→「导入本地插件项目」
-   - 选择包含 `manifest.json` 的插件根目录
-3. 拖入真实 `.xlsx` / `.xls` / `.csv` 文件验证缩略图与双击/空格预览。
+   - 菜单栏点击「插件」→「开发者选项」→「导入本地插件项目」，选择当前插件根目录进行测试；
+   - 打开插件面板（快捷键 `P`），右键点击本插件选择「打包插件」导出最终发布版 `.eagleplugin`；
+   - 移除开发导入版后，实际安装一次导出的 `.eagleplugin` 完成最终验证。
 
-## GitHub 托管与 Eagle 插件中心发布
+## 用户支持与反馈 (Support)
 
-1. **推送到 GitHub（推荐）**：仓库中已包含 `.gitignore`，自动排除 `node_modules/` 与 `*.eagleplugin`；公开源码可填写到插件中心「主页/仓库」栏以提升审核通过率。
-2. **打包 `.eagleplugin`**：确保本地已执行 `npm run prepare-dist`，然后在 Eagle 菜单点击「插件」→「开发者选项」→「打包插件」（根目录直接包含 `manifest.json`）。
-3. **提交审核**：前往 Eagle 插件中心提交 `.eagleplugin`、`logo.png`（512×512）及 3–5 张不同主题的 1280×800 实机截图。
+- 问题反馈与使用支持：https://github.com/zenos-666/eagle-excel-format-extension/issues
+- 开源仓库：https://github.com/zenos-666/eagle-excel-format-extension
 
 ---
-Version 1.0.0 · Author: zenos-666 · https://github.com/zenos-666/eagle-excel-format-extension
+Version 1.0.0 · Author: zenos-666 · MIT License
